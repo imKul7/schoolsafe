@@ -5,6 +5,7 @@ import { type FormEventHandler, type MouseEvent as ReactMouseEvent, type ReactNo
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
+import type { BreadcrumbItem } from '@/types';
 
 type Gender = 'male' | 'female';
 
@@ -145,8 +146,23 @@ export default function EditStudent({ student, classes }: EditStudentProps) {
         }
     };
 
+    const breadcrumbs: BreadcrumbItem[] = [
+        {
+            title: 'Data Siswa',
+            href: '/students',
+        },
+        {
+            title: student.full_name,
+            href: `/students/${student.id}`,
+        },
+        {
+            title: 'Edit Siswa',
+            href: `/students/${student.id}/edit`,
+        },
+    ];
+
     return (
-        <AppLayout>
+        <AppLayout breadcrumbs={breadcrumbs}>
             <Head title={`Edit ${student.full_name}`} />
 
             <main className="min-h-full bg-[#f8fafc]">

@@ -2,8 +2,10 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\User;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -38,6 +40,20 @@ class HandleInertiaRequests extends Middleware
     {
         [$message, $author] = str(Inspiring::quotes()->random())->explode('-');
 
+        $user = $request->user();
+        $sharedUser = null;
+
+        if ($user instanceof User) {
+            $photoPath = $user->getAttribute('profile_photo_path');
+
+            $sharedUser = [
+                ...$user->toArray(),
+                'avatar' => is_string($photoPath) && $photoPath !== ''
+                    ? Storage::disk('public')->url($photoPath)
+                    : null,
+            ];
+        }
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
@@ -46,7 +62,12 @@ class HandleInertiaRequests extends Middleware
                 'author' => trim($author),
             ],
             'auth' => [
-                'user' => $request->user(),
+                'user' => $sharedUser,
+            ],
+            'flash' => [
+                'success' => fn (): mixed => $request->session()->get('success'),
+                'error' => fn (): mixed => $request->session()->get('error'),
+                'status' => fn (): mixed => $request->session()->get('status'),
             ],
         ];
     }

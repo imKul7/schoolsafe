@@ -18,6 +18,7 @@ import { type FormEventHandler } from 'react';
 
 import InputError from '@/components/input-error';
 import AppLayout from '@/layouts/app-layout';
+import type { BreadcrumbItem } from '@/types';
 
 type FaceStatus = 'not_registered' | 'registered' | 'needs_update';
 
@@ -276,8 +277,23 @@ export default function EditPickupPerson({ pickupPerson, students = [] }: EditPi
         });
     };
 
+    const breadcrumbs: BreadcrumbItem[] = [
+        {
+            title: 'Data Penjemput',
+            href: '/pickup-persons',
+        },
+        {
+            title: pickupPerson.full_name,
+            href: `/pickup-persons/${pickupPerson.id}`,
+        },
+        {
+            title: 'Edit Penjemput',
+            href: `/pickup-persons/${pickupPerson.id}/edit`,
+        },
+    ];
+
     return (
-        <AppLayout>
+        <AppLayout breadcrumbs={breadcrumbs}>
             <Head title={`Edit ${pickupPerson.full_name}`} />
 
             <main className="min-h-full bg-[#f8fafc]">

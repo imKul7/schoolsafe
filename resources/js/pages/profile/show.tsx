@@ -183,7 +183,7 @@ export default function ProfileShow({ profile }: ProfilePageProps) {
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="Profil Admin" />
+            <Head title="Profil Pengguna" />
 
             <main className="settings-page min-h-full px-4 py-6 md:px-6 md:py-8">
                 <div className="relative z-10 mx-auto w-full max-w-[1500px] space-y-6">
@@ -196,7 +196,7 @@ export default function ProfileShow({ profile }: ProfilePageProps) {
                             <div>
                                 <p className="text-xs font-extrabold tracking-[0.18em] text-blue-200 uppercase">Identitas Pengguna</p>
 
-                                <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.04em] text-white md:text-4xl">Profil Admin</h1>
+                                <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.04em] text-white md:text-4xl">Profil Pengguna</h1>
 
                                 <p className="mt-3 max-w-2xl text-sm leading-7 text-blue-100/80 md:text-base">
                                     Informasi akun dan identitas pengguna yang sedang aktif di SchoolSafe.
@@ -344,7 +344,7 @@ export default function ProfileShow({ profile }: ProfilePageProps) {
                                     </span>
 
                                     <div>
-                                        <h2 className="text-lg font-extrabold text-slate-950">Informasi Admin</h2>
+                                        <h2 className="text-lg font-extrabold text-slate-950">Informasi Akun</h2>
 
                                         <p className="mt-1 text-sm text-slate-500">Detail identitas akun yang tercatat di sistem.</p>
                                     </div>

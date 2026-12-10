@@ -3,6 +3,7 @@ import { ArrowLeft, BookOpen, CalendarDays, GraduationCap, Hash, Pencil, Power, 
 import { useState } from 'react';
 
 import AppLayout from '@/layouts/app-layout';
+import type { BreadcrumbItem } from '@/types';
 
 interface SchoolClass {
     id: number;
@@ -28,6 +29,9 @@ interface Student {
 
 interface StudentShowProps {
     student: Student;
+    permissions?: {
+        can_archive: boolean;
+    };
 }
 
 const statusStyles: Record<Student['status'], string> = {
@@ -42,7 +46,18 @@ const statusLabels: Record<Student['status'], string> = {
     graduated: 'Lulus',
 };
 
-export default function StudentShow({ student }: StudentShowProps) {
+export default function StudentShow({ student, permissions }: StudentShowProps) {
+    const canArchive = permissions?.can_archive ?? false;
+    const breadcrumbs: BreadcrumbItem[] = [
+        {
+            title: 'Data Siswa',
+            href: '/students',
+        },
+        {
+            title: student.full_name,
+            href: `/students/${student.id}`,
+        },
+    ];
     const [processingStatus, setProcessingStatus] = useState(false);
 
     const [processingDelete, setProcessingDelete] = useState(false);
@@ -81,7 +96,7 @@ export default function StudentShow({ student }: StudentShowProps) {
     };
 
     return (
-        <AppLayout>
+        <AppLayout breadcrumbs={breadcrumbs}>
             <Head title={student.full_name} />
 
             <main className="min-h-full bg-[#f8fafc]">
@@ -136,16 +151,18 @@ export default function StudentShow({ student }: StudentShowProps) {
                                     </button>
                                 )}
 
-                                <button
-                                    type="button"
-                                    onClick={deleteStudent}
-                                    disabled={processingDelete}
-                                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#f0d0d0] bg-white px-4 text-sm font-semibold text-[#cf6464] transition hover:bg-[#fff2f2] disabled:opacity-60"
-                                >
-                                    <Trash2 className="size-4" />
+                                {canArchive && (
+                                    <button
+                                        type="button"
+                                        onClick={deleteStudent}
+                                        disabled={processingDelete}
+                                        className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#f0d0d0] bg-white px-4 text-sm font-semibold text-[#cf6464] transition hover:bg-[#fff2f2] disabled:opacity-60"
+                                    >
+                                        <Trash2 className="size-4" />
 
-                                    {processingDelete ? 'Menghapus...' : 'Arsipkan'}
-                                </button>
+                                        {processingDelete ? 'Menghapus...' : 'Arsipkan'}
+                                    </button>
+                                )}
                             </div>
                         </div>
                     </section>

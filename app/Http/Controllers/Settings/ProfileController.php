@@ -8,6 +8,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -50,10 +51,15 @@ class ProfileController extends Controller
         ]);
 
         $user = $request->user();
+        $photoPath = $user->getAttribute('profile_photo_path');
 
         Auth::logout();
 
         $user->delete();
+
+        if (is_string($photoPath) && $photoPath !== '') {
+            Storage::disk('public')->delete($photoPath);
+        }
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();

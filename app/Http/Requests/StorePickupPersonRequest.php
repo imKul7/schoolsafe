@@ -69,21 +69,22 @@ class StorePickupPersonRequest extends FormRequest
             ->values()
             ->all();
 
+        $normalizedIdentityNumber = $this->filled('identity_number')
+            ? preg_replace(
+                '/\D/',
+                '',
+                (string) $this->input('identity_number'),
+            )
+            : null;
+
         $this->merge([
             'full_name' => trim(
                 (string) $this->input('full_name'),
             ),
 
-            'identity_number' => $this->filled(
-                'identity_number',
-            )
-                ? preg_replace(
-                    '/\D/',
-                    '',
-                    (string) $this->input(
-                        'identity_number',
-                    ),
-                )
+            'identity_number' => is_string($normalizedIdentityNumber)
+                && $normalizedIdentityNumber !== ''
+                ? $normalizedIdentityNumber
                 : null,
 
             'phone' => trim(

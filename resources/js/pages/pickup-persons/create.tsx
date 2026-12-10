@@ -18,6 +18,18 @@ import { type FormEventHandler } from 'react';
 
 import InputError from '@/components/input-error';
 import AppLayout from '@/layouts/app-layout';
+import type { BreadcrumbItem } from '@/types';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Data Penjemput',
+        href: '/pickup-persons',
+    },
+    {
+        title: 'Tambah Penjemput',
+        href: '/pickup-persons/create',
+    },
+];
 
 type FaceStatus = 'not_registered' | 'registered' | 'needs_update';
 
@@ -167,7 +179,7 @@ export default function CreatePickupPerson({ students = [] }: CreatePickupPerson
     };
 
     return (
-        <AppLayout>
+        <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Tambah Penjemput" />
 
             <main className="min-h-full bg-[#f8fafc]">

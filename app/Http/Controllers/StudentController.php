@@ -182,6 +182,11 @@ class StudentController extends Controller
 
         return Inertia::render('students/show', [
             'student' => $this->studentDetail($student),
+            'permissions' => [
+                'can_archive' => $user->hasRole(
+                    User::ROLE_SCHOOL_ADMIN,
+                ),
+            ],
         ]);
     }
 

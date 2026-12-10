@@ -3,6 +3,18 @@ import { AlertTriangle, Archive, ArrowLeft, IdCard, Phone, RefreshCcw, ScanFace,
 import { type FormEventHandler, useMemo, useState } from 'react';
 
 import AppLayout from '@/layouts/app-layout';
+import type { BreadcrumbItem } from '@/types';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Data Penjemput',
+        href: '/pickup-persons',
+    },
+    {
+        title: 'Arsip Penjemput',
+        href: '/pickup-persons/archive',
+    },
+];
 
 type FaceStatus = 'not_registered' | 'registered' | 'needs_update';
 
@@ -195,7 +207,7 @@ export default function PickupPersonArchive({ pickupPersons, filters }: PickupPe
     };
 
     return (
-        <AppLayout>
+        <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Arsip Penjemput" />
 
             <main className="min-h-full bg-[#f8fafc]">

@@ -55,8 +55,12 @@ export default function Profile({ mustVerifyEmail, status }: { mustVerifyEmail: 
                 <div className="profile-page space-y-6">
                     <section className="profile-overview-card relative overflow-hidden rounded-[26px] p-5 sm:p-6">
                         <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-center">
-                            <div className="profile-avatar grid size-20 shrink-0 place-items-center rounded-[24px] text-2xl font-extrabold text-white">
-                                {initials}
+                            <div className="profile-avatar grid size-20 shrink-0 place-items-center overflow-hidden rounded-[24px] text-2xl font-extrabold text-white">
+                                {auth.user.avatar ? (
+                                    <img src={auth.user.avatar} alt={`Foto profil ${auth.user.name}`} className="h-full w-full object-cover" />
+                                ) : (
+                                    initials
+                                )}
                             </div>
 
                             <div className="min-w-0 flex-1">

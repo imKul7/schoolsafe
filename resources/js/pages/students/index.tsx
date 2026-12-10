@@ -3,6 +3,14 @@ import { ArrowRight, Eye, Filter, GraduationCap, Plus, Search, UserRound, UsersR
 import { useMemo, useState, type FormEventHandler } from 'react';
 
 import AppLayout from '@/layouts/app-layout';
+import type { BreadcrumbItem } from '@/types';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Data Siswa',
+        href: '/students',
+    },
+];
 
 type Gender = 'male' | 'female';
 
@@ -149,7 +157,7 @@ export default function StudentsIndex({ students, classes, filters }: StudentsIn
     };
 
     return (
-        <AppLayout>
+        <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Data Siswa" />
 
             <main className="module-page module-students min-h-full">
@@ -475,7 +483,11 @@ export default function StudentsIndex({ students, classes, filters }: StudentsIn
 
                                 <h3 className="mt-5 text-xl font-semibold text-[#243b53]">Data siswa tidak ditemukan</h3>
 
-                                <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#627d98]"></p>
+                                <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#627d98]">
+                                    {hasActiveFilters
+                                        ? 'Tidak ada data siswa yang sesuai dengan pencarian atau filter yang dipilih.'
+                                        : 'Belum ada siswa yang terdaftar. Tambahkan siswa pertama untuk mulai mengelola data.'}
+                                </p>
 
                                 {hasActiveFilters ? (
                                     <button

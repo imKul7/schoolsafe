@@ -18,6 +18,14 @@ import {
 import { useMemo, useState, type FormEventHandler } from 'react';
 
 import AppLayout from '@/layouts/app-layout';
+import type { BreadcrumbItem } from '@/types';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Data Penjemput',
+        href: '/pickup-persons',
+    },
+];
 
 type FaceStatus = 'not_registered' | 'registered' | 'needs_update';
 
@@ -186,7 +194,7 @@ export default function PickupPersonsIndex({ pickupPersons, filters, stats, perm
     };
 
     return (
-        <AppLayout>
+        <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Data Penjemput" />
 
             <main className="module-page module-pickup-persons min-h-full">

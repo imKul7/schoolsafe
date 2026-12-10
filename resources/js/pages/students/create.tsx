@@ -4,6 +4,18 @@ import { type FormEventHandler } from 'react';
 
 import InputError from '@/components/input-error';
 import AppLayout from '@/layouts/app-layout';
+import type { BreadcrumbItem } from '@/types';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Data Siswa',
+        href: '/students',
+    },
+    {
+        title: 'Tambah Siswa',
+        href: '/students/create',
+    },
+];
 
 type Gender = '' | 'male' | 'female';
 
@@ -95,7 +107,7 @@ export default function CreateStudent({ classes = [] }: CreateStudentProps) {
     };
 
     return (
-        <AppLayout>
+        <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Tambah Siswa" />
 
             <main className="min-h-full bg-[#f8fafc]">

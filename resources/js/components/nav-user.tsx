@@ -46,7 +46,7 @@ export function NavUser() {
                             className="h-16 rounded-2xl border border-white/10 bg-white/[0.06] px-3 text-white shadow-lg shadow-black/10 transition-all duration-300 group-data-[collapsible=icon]:size-11 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:rounded-xl group-data-[collapsible=icon]:p-1.5 hover:bg-white/[0.1] hover:text-white data-[state=open]:bg-white/[0.12] data-[state=open]:text-white"
                         >
                             <Avatar className="size-9 shrink-0 border border-white/15 shadow-sm">
-                                <AvatarImage src={auth.user.avatar} alt={auth.user.name} />
+                                <AvatarImage src={auth.user.avatar ?? undefined} alt={auth.user.name} />
 
                                 <AvatarFallback className="bg-gradient-to-br from-blue-500 to-indigo-500 text-xs font-bold text-white">
                                     {getInitials(auth.user.name)}
